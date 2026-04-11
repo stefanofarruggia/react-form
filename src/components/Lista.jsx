@@ -15,6 +15,15 @@ function Lista() {
     const addLista = e => {
         setNewNomi(e.target.value)
     }
+
+    const removeNomi = i => {
+        const nomiEl = [...nomi];
+        nomiEl.splice(i, 1);
+        setNomi(nomiEl)
+    }
+
+
+
     return (
         <>
             <form onSubmit={addNomi}>
@@ -29,7 +38,16 @@ function Lista() {
 
             <ul>
                 {nomi.map((nomi, i) => (
-                    <li key={i}>{nomi}</li>
+                    <li key={i}>
+                        <span>{nomi}</span>
+
+                        <button onClick={() => removeNomi(i)}>
+                            elimina
+                        </button>
+
+
+
+                    </li>
                 ))}
             </ul>
 
